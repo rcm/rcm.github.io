@@ -1,9 +1,10 @@
 ---
 title: "Beyond Fixed Architectures"
 subtitle: "The Evolution of Neural Network Topologies and Weights"
-author: "Rui Mendes"
-date: "Computação Inspirada na Natureza"
-theme: "Madrid"
+author: "Research Seminar"
+date: "2026"
+theme: "Boadilla"
+colortheme: "whale"
 fonttheme: "professionalfonts"
 aspectratio: 169
 header-includes:
@@ -77,6 +78,22 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 \end{column}
 \end{columns}
 
+## Genetic Operators in NEAT
+\begin{columns}
+\begin{column}{0.52\textwidth}
+\begin{itemize}
+    \item \textbf{Weight Mutation:} Each connection weight is either perturbed with Gaussian noise or replaced with a uniform random value.
+    \item \textbf{Add Connection:} Links two previously unconnected nodes with a random weight and assigns a new innovation ID.
+    \item \textbf{Add Node (Edge Split):} Disables an existing edge $u \xrightarrow{w} v$, inserts node $h$, and adds $u \xrightarrow{1.0} h$ and $h \xrightarrow{w} v$ to preserve initial function.
+    \item \textbf{Aligned Crossover:} Matches genes by innovation ID; inherits disjoint/excess genes from the fitter parent.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{images/13_neat_operators.jpeg}
+\end{column}
+\end{columns}
+
 ## Solving Crossover via Historical Markings
 * Whenever a new structural gene appears via mutation, a global **Innovation Number** increments and is assigned to that gene.
 * During crossover, genes with matching innovation numbers are aligned as homologous pairs.
@@ -89,15 +106,10 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 * **Explicit Fitness Sharing:** Organisms only compete primarily within their own topological species, giving new structures time to optimize their weights.
 
 ## Complexification: Starting Minimally
-
-- NEAT begins with a population of minimal networks (zero hidden nodes)
-- It incrementally adds structure only when it improves fitness.
-
-## Complexification: Starting Minimally
 \centering
 \includegraphics[width=0.85\textwidth]{images/04_complexification.jpeg}
 
-
+*NEAT begins with a population of minimal networks (zero hidden nodes) and incrementally adds structure only when it improves fitness.*
 
 # Module 3: Indirect Encoding & Scaling
 
@@ -157,18 +169,33 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 \end{column}
 \end{columns}
 
-## Coevolutionary GANs & Green Neuroevolution (Machado et al.)
+## Coevolutionary GANs: COEGAN (Costa, Lourenço, Correia, & Machado, 2019)
 \begin{columns}
 \begin{column}{0.52\textwidth}
 \begin{itemize}
-    \item \textbf{COEGAN (Costa et al., 2019):} Co-evolves competing populations of Generators and Discriminators with NEAT-inspired speciation to stabilize adversarial training and prevent mode collapse.
-    \item \textbf{ENERGIZE (Cortês, Lourenço, \& Machado, 2024/2025):} Incorporates physical plausibility and energy consumption directly into evolutionary fitness.
-    \item \textbf{Creative Roots (NEvAr):} Bridges evolutionary computation with generative art and open-ended aesthetic exploration.
+    \item \textbf{Adversarial Coevolution:} Maintains two separate, competing populations—\textbf{Generators} and \textbf{Discriminators}—whose fitness depends on pairing against opponents.
+    \item \textbf{Hybrid Optimization:} Applies NEAT-inspired structural mutations (adding/removing layers) alongside gradient-based weight updates and weight inheritance.
+    \item \textbf{Stability \& Diversity:} Speciation protects novel generator architectures from premature extinction, mitigating mode collapse and vanishing gradients.
 \end{itemize}
 \end{column}
 \begin{column}{0.48\textwidth}
 \centering
-\includegraphics[width=\textwidth]{images/08_coegan_energize.jpeg}
+\includegraphics[width=\textwidth]{images/14_coegan_detail.jpeg}
+\end{column}
+\end{columns}
+
+## Energy-Aware Neuroevolution: ENERGIZE (Cortês, Lourenço, & Machado, 2024/2025)
+\begin{columns}
+\begin{column}{0.52\textwidth}
+\begin{itemize}
+    \item \textbf{Beyond Pure Accuracy:} Standard neuroevolution favors oversized, power-hungry architectures unsuitable for edge deployment.
+    \item \textbf{Hardware \& Energy Profiling:} Evaluates candidate topologies on both predictive performance and actual energy consumption (Joules) / physical plausibility.
+    \item \textbf{Multi-Objective Selection:} Uses Pareto-based evolutionary search to discover compact, green topologies along the accuracy–energy frontier.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{images/15_energize_detail.jpeg}
 \end{column}
 \end{columns}
 
@@ -199,6 +226,7 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 \textbf{CoDeepNEAT} & Modular Direct & Gradient descent & Very Large & Deep CNN/RNN design \\
 \textbf{DENSER} & Context-free Grammar & Gradient descent & Very Large & Flexible layers \& hyperparams \\
 \textbf{COEGAN} & Coevolutionary Direct & Adversarial SGD + inherit & Medium & Stable GAN topology search \\
+\textbf{ENERGIZE} & Multi-obj Grammar/Graph & Gradient descent & Medium--Large & Energy-efficient architectures \\
 \textbf{WANNs} & Direct graph & Single shared weight & Small--Med & Pure topological bias \\ \bottomrule
 \end{tabular}
 \end{table}
