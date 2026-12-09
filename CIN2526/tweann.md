@@ -1,10 +1,9 @@
 ---
 title: "Beyond Fixed Architectures"
 subtitle: "The Evolution of Neural Network Topologies and Weights"
-author: "Research Seminar"
-date: "2026"
+author: "Computação Inspirada na Natureza"
+date: "Rui Mendes"
 theme: "Boadilla"
-colortheme: "whale"
 fonttheme: "professionalfonts"
 aspectratio: 169
 header-includes:
@@ -27,14 +26,14 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 
 ## The Taxonomy of Neuroevolution (Yao, 1999)
 \begin{columns}
-\begin{column}{0.55\textwidth}
+\begin{column}{0.4\textwidth}
 \begin{itemize}
     \item \textbf{Fixed-Topology Evolution:} Evolves weights on a static graph (replaces backpropagation).
-    \item \textbf{Neural Architecture Search (NAS):} Evolves topology, then trains weights from scratch via SGD.
+    \item \textbf{Neural Architecture Search (NAS):} Evolves topology, then trains weights from scratch via Stochastic Gradient Descent (SGD).
     \item \textbf{TWEANNs:} Co-evolves structure and weights in a unified evolutionary loop.
 \end{itemize}
 \end{column}
-\begin{column}{0.45\textwidth}
+\begin{column}{0.6\textwidth}
 \centering
 \includegraphics[width=\textwidth]{images/01_taxonomy.jpeg}
 \end{column}
@@ -54,8 +53,6 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 \centering
 \includegraphics[width=0.85\textwidth]{images/02_permutation_problem.jpeg}
 
-*Crossing two functionally identical networks with different hidden node orderings yields a broken offspring missing critical features.*
-
 # Module 2: Direct Encoding & NEAT
 
 ## Early Attempts Without Crossover: GNARL (Angeline et al., 1994)
@@ -65,14 +62,14 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 
 ## NEAT's Genotype-Phenotype Mapping (Stanley & Miikkulainen, 2002)
 \begin{columns}
-\begin{column}{0.5\textwidth}
+\begin{column}{0.4\textwidth}
 \begin{itemize}
     \item \textbf{Direct Encoding:} Every node and connection in the phenotype maps 1-to-1 to a gene in the linear genome.
     \item \textbf{Node Genes:} Specify inputs, hidden units, and outputs.
     \item \textbf{Connection Genes:} Specify \texttt{In-Node}, \texttt{Out-Node}, \texttt{Weight}, \texttt{Enabled} bit, and a global \texttt{Innovation Number}.
 \end{itemize}
 \end{column}
-\begin{column}{0.5\textwidth}
+\begin{column}{0.6\textwidth}
 \centering
 \includegraphics[width=\textwidth]{images/03_neat_mapping.jpeg}
 \end{column}
@@ -80,15 +77,15 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 
 ## Genetic Operators in NEAT
 \begin{columns}
-\begin{column}{0.52\textwidth}
+\begin{column}{0.45\textwidth}
 \begin{itemize}
     \item \textbf{Weight Mutation:} Each connection weight is either perturbed with Gaussian noise or replaced with a uniform random value.
     \item \textbf{Add Connection:} Links two previously unconnected nodes with a random weight and assigns a new innovation ID.
     \item \textbf{Add Node (Edge Split):} Disables an existing edge $u \xrightarrow{w} v$, inserts node $h$, and adds $u \xrightarrow{1.0} h$ and $h \xrightarrow{w} v$ to preserve initial function.
-    \item \textbf{Aligned Crossover:} Matches genes by innovation ID; inherits disjoint/excess genes from the fitter parent.
+    \item \textbf{Aligned Crossover:} Matches genes by innovation ID; inherits disjoint/ excess genes from the fitter parent.
 \end{itemize}
 \end{column}
-\begin{column}{0.48\textwidth}
+\begin{column}{0.55\textwidth}
 \centering
 \includegraphics[width=\textwidth]{images/13_neat_operators.jpeg}
 \end{column}
@@ -125,7 +122,7 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 
 ## HyperNEAT & CPPNs (Stanley et al., 2009)
 \begin{columns}
-\begin{column}{0.52\textwidth}
+\begin{column}{0.45\textwidth}
 \begin{itemize}
     \item Evolves a \textbf{Compositional Pattern Producing Network (CPPN)} instead of the target network directly.
     \item CPPNs use diverse activation functions (Gaussian, sine, linear) to generate geometric patterns.
@@ -133,7 +130,7 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
     $$w = \text{CPPN}(x_1, y_1, x_2, y_2)$$
 \end{itemize}
 \end{column}
-\begin{column}{0.48\textwidth}
+\begin{column}{0.55\textwidth}
 \centering
 \includegraphics[width=\textwidth]{images/05_hyperneat.jpeg}
 \end{column}
@@ -156,14 +153,14 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 
 ## Grammar-Based Deep Neuroevolution: DENSER (Assunção, Lourenço, Machado, & Ribeiro, 2019)
 \begin{columns}
-\begin{column}{0.52\textwidth}
+\begin{column}{0.45\textwidth}
 \begin{itemize}
     \item \textbf{DENSER} (\textit{Deep Evolutionary Network Structured Representation}) shifts from raw graph mutation to \textbf{context-free grammars}.
     \item \textbf{Two-Level Genotype:} Outer level defines macro-structure (layers, connectivity); inner level encodes parameters and training hyperparameters via Grammatical Evolution.
     \item \textbf{Fast-DENSER++:} Incrementally increases training epochs across generations, yielding deployment-ready deep networks.
 \end{itemize}
 \end{column}
-\begin{column}{0.48\textwidth}
+\begin{column}{0.55\textwidth}
 \centering
 \includegraphics[width=\textwidth]{images/07_denser_grammar.jpeg}
 \end{column}
@@ -171,14 +168,14 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 
 ## Coevolutionary GANs: COEGAN (Costa, Lourenço, Correia, & Machado, 2019)
 \begin{columns}
-\begin{column}{0.52\textwidth}
+\begin{column}{0.45\textwidth}
 \begin{itemize}
     \item \textbf{Adversarial Coevolution:} Maintains two separate, competing populations—\textbf{Generators} and \textbf{Discriminators}—whose fitness depends on pairing against opponents.
     \item \textbf{Hybrid Optimization:} Applies NEAT-inspired structural mutations (adding/removing layers) alongside gradient-based weight updates and weight inheritance.
     \item \textbf{Stability \& Diversity:} Speciation protects novel generator architectures from premature extinction, mitigating mode collapse and vanishing gradients.
 \end{itemize}
 \end{column}
-\begin{column}{0.48\textwidth}
+\begin{column}{0.55\textwidth}
 \centering
 \includegraphics[width=\textwidth]{images/14_coegan_detail.jpeg}
 \end{column}
@@ -186,14 +183,14 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 
 ## Energy-Aware Neuroevolution: ENERGIZE (Cortês, Lourenço, & Machado, 2024/2025)
 \begin{columns}
-\begin{column}{0.52\textwidth}
+\begin{column}{0.45\textwidth}
 \begin{itemize}
     \item \textbf{Beyond Pure Accuracy:} Standard neuroevolution favors oversized, power-hungry architectures unsuitable for edge deployment.
     \item \textbf{Hardware \& Energy Profiling:} Evaluates candidate topologies on both predictive performance and actual energy consumption (Joules) / physical plausibility.
     \item \textbf{Multi-Objective Selection:} Uses Pareto-based evolutionary search to discover compact, green topologies along the accuracy–energy frontier.
 \end{itemize}
 \end{column}
-\begin{column}{0.48\textwidth}
+\begin{column}{0.55\textwidth}
 \centering
 \includegraphics[width=\textwidth]{images/15_energize_detail.jpeg}
 \end{column}
@@ -201,14 +198,14 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 
 ## Weight Agnostic Neural Networks (Gaier & Ha, 2019)
 \begin{columns}
-\begin{column}{0.52\textwidth}
+\begin{column}{0.45\textwidth}
 \begin{itemize}
     \item \textbf{Core Question:} How much of a task can be solved by \textit{topology alone}, without weight training?
     \item \textbf{Mechanism:} Uses NEAT-style topological search, but assigns a \textit{single shared weight} $w$ to every connection in the network.
     \item Evaluates each topology across a rollout of shared weights $w \in \{-2, -1, -0.5, +0.5, +1, +2\}$.
 \end{itemize}
 \end{column}
-\begin{column}{0.48\textwidth}
+\begin{column}{0.55\textwidth}
 \centering
 \includegraphics[width=\textwidth]{images/06_wann.jpeg}
 \end{column}
@@ -235,14 +232,14 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 
 ## Direction 1: Quality-Diversity & Open-Endedness (MAP-Elites & POET)
 \begin{columns}
-\begin{column}{0.52\textwidth}
+\begin{column}{0.45\textwidth}
 \begin{itemize}
     \item \textbf{Beyond Single Optima:} Traditional evolution converges to one peak; Quality-Diversity (QD) illuminates a full archive of high-performing, structurally distinct networks.
     \item \textbf{MAP-Elites Mechanics:} Maps candidate topologies into behavioral/structural niches (e.g., parameter count vs. inference latency) and keeps the elite per cell.
     \item \textbf{Open-Ended Coevolution (POET):} Co-evolves environmental challenges alongside agent topologies so complexity grows endlessly.
 \end{itemize}
 \end{column}
-\begin{column}{0.48\textwidth}
+\begin{column}{0.55\textwidth}
 \centering
 \includegraphics[width=\textwidth]{images/09_quality_diversity.jpeg}
 \end{column}
@@ -250,7 +247,7 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 
 ## Direction 2: Evolving Synaptic Plasticity & Self-Supervision
 \begin{columns}
-\begin{column}{0.52\textwidth}
+\begin{column}{0.45\textwidth}
 \begin{itemize}
     \item \textbf{Baldwin Effect \& Meta-Learning:} Instead of evolving static weights, genomes encode local \textit{Hebbian plasticity rules}:
     $$\Delta w_{ij} = \eta \cdot (A x_i y_j + B x_i + C y_j + D)$$
@@ -258,7 +255,7 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
     \item \textbf{Self-Supervised Neuroevolution:} Evolves architectures and augmentation pipelines using contrastive objectives, eliminating labeled data bottlenecks.
 \end{itemize}
 \end{column}
-\begin{column}{0.48\textwidth}
+\begin{column}{0.55\textwidth}
 \centering
 \includegraphics[width=\textwidth]{images/10_plasticity_ssl.jpeg}
 \end{column}
@@ -266,29 +263,29 @@ Welcome everyone. Today we explore how artificial neural networks can evolve bot
 
 ## Direction 3: Hardware-Aware & Neuromorphic Neuroevolution
 \begin{columns}
-\begin{column}{0.52\textwidth}
+\begin{column}{0.45\textwidth}
 \begin{itemize}
     \item \textbf{Closing the Sim-to-Silicon Gap:} Evaluates candidate topologies directly on target hardware (FPGAs, edge MCUs, neuromorphic chips) or surrogate energy models.
     \item \textbf{Spiking Neural Networks (EONS):} Evolves sparse, event-driven topologies, synaptic delays, and firing thresholds where gradient descent struggles due to non-differentiable spikes.
     \item \textbf{Multi-Objective Selection:} Uses NSGA-II / Pareto ranking to balance accuracy, Joules per inference, and memory footprint.
 \end{itemize}
 \end{column}
-\begin{column}{0.48\textwidth}
+\begin{column}{0.55\textwidth}
 \centering
 \includegraphics[width=\textwidth]{images/11_neuromorphic_hw.jpeg}
 \end{column}
 \end{columns}
 
-## Direction 4: Adversarial Robustness & Scientific Discovery (NERO-Net & Evo-PINNs)
+## Direction 4: Adversarial Robustness & Scientific Discovery 
 \begin{columns}
-\begin{column}{0.52\textwidth}
+\begin{column}{0.45\textwidth}
 \begin{itemize}
     \item \textbf{Intrinsic Adversarial Robustness (NERO-Net):} Evolves flexible CNN connectivity and multi-scale blocks while co-optimizing clean and adversarial accuracy simultaneously.
     \item \textbf{Physics-Informed Neuroevolution (Evo-PINNs):} Evolves network topologies and custom activation functions to solve partial differential equations (PDEs) where standard architectures suffer spectral bias.
-    \item \textbf{Why Evolution Excels Here:} Non-differentiable constraints (adversarial attacks, PDE boundary residuals) act directly as fitness signals.
+    \item \textbf{Why Evolution Excels Here:} Non-differentiable constraints (adversarial attacks, PDE boundary residuals) signal fitness directly.
 \end{itemize}
 \end{column}
-\begin{column}{0.48\textwidth}
+\begin{column}{0.55\textwidth}
 \centering
 \includegraphics[width=\textwidth]{images/12_robust_pinn.jpeg}
 \end{column}
